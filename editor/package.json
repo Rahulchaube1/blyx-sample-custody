@@ -2,7 +2,7 @@
   "name": "blyx-sample-custody",
   "displayName": "Sample Custody for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Track custody of a field sample across dispatch and receipt with a matching seal number.",
   "license": "MIT",
   "engines": {

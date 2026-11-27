@@ -2,7 +2,9 @@
 
 Track custody of a field sample across dispatch and receipt with a matching seal number.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Splendid fairywren male.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- label 12 dispatch 12 receive 13 reconcile 12 archi
 ## Try the published project
 
 ```sh
-nest demo sample_custody@0.1.1
+nest demo sample_custody@0.1.2
 blyxc native-run sample_custody-demo/main.blyx
 ```
 
-Install with `nest add sample_custody@0.1.1` and import `vendor::sample_custody::sample_custody`.
+Install with `nest add sample_custody@0.1.2` and import `vendor::sample_custody::sample_custody`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
