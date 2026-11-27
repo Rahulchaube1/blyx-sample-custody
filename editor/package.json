@@ -1,0 +1,28 @@
+{
+  "name": "blyx-sample-custody",
+  "displayName": "Sample Custody for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Track custody of a field sample across dispatch and receipt with a matching seal number.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/sample_custody.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-sample-custody.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

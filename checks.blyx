@@ -1,0 +1,38 @@
+use std::cli;
+use vendor::sample_custody::sample_custody;
+
+fn main() {
+    let mut state = sample_custody_start();
+    state = sample_custody_step(state, "label", 12.0);
+    println!(sample_custody_command(state));
+    state = sample_custody_step(state, "dispatch", 12.0);
+    println!(sample_custody_command(state));
+    state = sample_custody_step(state, "receive", 13.0);
+    println!(sample_custody_command(state));
+    state = sample_custody_step(state, "reconcile", 12.0);
+    println!(sample_custody_command(state));
+    state = sample_custody_step(state, "archive", 12.0);
+    println!(sample_custody_command(state));
+    println!(len(sample_custody_step([], "bad", 0.0)));
+    println!(sample_custody_command(sample_custody_step(sample_custody_start(), "unrecognized", 0.0)));
+    println!(len(sample_custody_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "label");
+    events = args_push(events, "dispatch");
+    events = args_push(events, "receive");
+    events = args_push(events, "reconcile");
+    events = args_push(events, "archive");
+    println!(sample_custody_command(sample_custody_replay(events, [12, 12, 13, 12, 12])));
+    let branch_0 = sample_custody_step([0, 0, 0], "label", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sample_custody_command(branch_0) == "print_seal");
+    let branch_1 = sample_custody_step([1, 0, 0], "dispatch", 0.0);
+    println!(at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && sample_custody_command(branch_1) == "log_departure");
+    let branch_2 = sample_custody_step([2, 0, 0], "receive", 0.0);
+    println!(at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && sample_custody_command(branch_2) == "confirm_receipt");
+    let branch_3 = sample_custody_step([2, 0, 0], "receive", 1.0);
+    println!(at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && sample_custody_command(branch_3) == "quarantine_sample");
+    let branch_4 = sample_custody_step([4, 0, 0], "reconcile", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && sample_custody_command(branch_4) == "release_quarantine");
+    let branch_5 = sample_custody_step([3, 0, 0], "archive", 0.0);
+    println!(at(branch_5, 0) == 5.0 && at(branch_5, 1) == 0.0 && sample_custody_command(branch_5) == "archive_record");
+}

@@ -1,0 +1,27 @@
+{
+  "sample_custody_start": {
+    "prefix": "sample_custody_start",
+    "body": "sample_custody_start()",
+    "description": "Sample Custody \u00b7 Track custody of a field sample across dispatch and receipt with a matching seal number."
+  },
+  "sample_custody_step": {
+    "prefix": "sample_custody_step",
+    "body": "sample_custody_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Sample Custody \u00b7 Track custody of a field sample across dispatch and receipt with a matching seal number."
+  },
+  "sample_custody_command": {
+    "prefix": "sample_custody_command",
+    "body": "sample_custody_command(${1:snapshot})",
+    "description": "Sample Custody \u00b7 Track custody of a field sample across dispatch and receipt with a matching seal number."
+  },
+  "sample_custody_replay": {
+    "prefix": "sample_custody_replay",
+    "body": "sample_custody_replay(${1:events}, ${2:values})",
+    "description": "Sample Custody \u00b7 Track custody of a field sample across dispatch and receipt with a matching seal number."
+  },
+  "Import sample_custody": {
+    "prefix": "use_sample_custody",
+    "body": "use vendor::sample_custody::sample_custody;",
+    "description": "Import the installed Sample Custody module"
+  }
+}
