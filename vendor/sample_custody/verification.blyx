@@ -1,0 +1,60 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use sample_custody;
+
+pub fn sample_custody_verify_install() -> i64 {
+    let mut state = sample_custody_start();
+    state = sample_custody_step(state, "label", 12.0);
+    if (sample_custody_command(state)) != "print_seal" { return 1; }
+    state = sample_custody_step(state, "dispatch", 12.0);
+    if (sample_custody_command(state)) != "log_departure" { return 2; }
+    state = sample_custody_step(state, "receive", 13.0);
+    if (sample_custody_command(state)) != "quarantine_sample" { return 3; }
+    state = sample_custody_step(state, "reconcile", 12.0);
+    if (sample_custody_command(state)) != "release_quarantine" { return 4; }
+    state = sample_custody_step(state, "archive", 12.0);
+    if (sample_custody_command(state)) != "archive_record" { return 5; }
+    if (len(sample_custody_step([], "bad", 0.0))) != 0 { return 6; }
+    if (sample_custody_command(sample_custody_step(sample_custody_start(), "unrecognized", 0.0))) != "reject" { return 7; }
+    if (len(sample_custody_replay(args_new(), [1]))) != 0 { return 8; }
+    let mut events = args_new();
+    events = args_push(events, "label");
+    events = args_push(events, "dispatch");
+    events = args_push(events, "receive");
+    events = args_push(events, "reconcile");
+    events = args_push(events, "archive");
+    if (sample_custody_command(sample_custody_replay(events, [12, 12, 13, 12, 12]))) != "archive_record" { return 9; }
+    let branch_0 = sample_custody_step([0, 0, 0], "label", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sample_custody_command(branch_0) == "print_seal") != true { return 10; }
+    let branch_1 = sample_custody_step([1, 0, 0], "dispatch", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && sample_custody_command(branch_1) == "log_departure") != true { return 11; }
+    let branch_2 = sample_custody_step([2, 0, 0], "receive", 0.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && sample_custody_command(branch_2) == "confirm_receipt") != true { return 12; }
+    let branch_3 = sample_custody_step([2, 0, 0], "receive", 1.0);
+    if (at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && sample_custody_command(branch_3) == "quarantine_sample") != true { return 13; }
+    let branch_4 = sample_custody_step([4, 0, 0], "reconcile", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && sample_custody_command(branch_4) == "release_quarantine") != true { return 14; }
+    let branch_5 = sample_custody_step([3, 0, 0], "archive", 0.0);
+    if (at(branch_5, 0) == 5.0 && at(branch_5, 1) == 0.0 && sample_custody_command(branch_5) == "archive_record") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn sample_custody_check_name(code: i64) -> str {
+    if code == 1 { return "label 12.0: print_seal"; }
+    if code == 2 { return "dispatch 12.0: log_departure"; }
+    if code == 3 { return "receive 13.0: quarantine_sample"; }
+    if code == 4 { return "reconcile 12.0: release_quarantine"; }
+    if code == 5 { return "archive 12.0: archive_record"; }
+    if code == 6 { return "len(sample_custody_step([], \"bad\", 0.0))"; }
+    if code == 7 { return "sample_custody_command(sample_custody_step(sample_custody_start(), \"unrecognized\", 0.0))"; }
+    if code == 8 { return "len(sample_custody_replay(args_new(), [1]))"; }
+    if code == 9 { return "sample_custody_command(sample_custody_replay(events, [12, 12, 13, 12, 12]))"; }
+    if code == 10 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && sample_custody_command(branch_0) == \"print_seal\""; }
+    if code == 11 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && sample_custody_command(branch_1) == \"log_departure\""; }
+    if code == 12 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && sample_custody_command(branch_2) == \"confirm_receipt\""; }
+    if code == 13 { return "at(branch_3, 0) == 4.0 && at(branch_3, 1) == 0.0 && sample_custody_command(branch_3) == \"quarantine_sample\""; }
+    if code == 14 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && sample_custody_command(branch_4) == \"release_quarantine\""; }
+    if code == 15 { return "at(branch_5, 0) == 5.0 && at(branch_5, 1) == 0.0 && sample_custody_command(branch_5) == \"archive_record\""; }
+    ""
+}
